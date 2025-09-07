@@ -1,0 +1,87 @@
+# AI Media Server Billing Configuration
+# Credit-based billing for content creators
+
+billing_settings:
+  currency: "USD"
+  tax_rate: 0.08
+  credit_refresh_day: 1
+  grace_period_days: 7
+
+plans:
+  creator:
+    id: "creator"
+    name: "Creator"
+    price: 19
+    billing_cycle: "monthly"
+    credits:
+      monthly_limit: 500
+      rollover_enabled: false
+    features:
+      storage_gb: 5
+      batch_size_limit: 10
+      priority_processing: false
+      formats: ["PNG", "JPEG", "WebP"]
+      ai_models: ["flux_dev", "stable_diffusion"]
+    
+  pro_studio:
+    id: "pro_studio"
+    name: "Pro Studio"
+    price: 59
+    billing_cycle: "monthly"
+    credits:
+      monthly_limit: 2000
+      rollover_enabled: true
+      rollover_limit: 500
+    features:
+      storage_gb: 50
+      batch_size_limit: 100
+      priority_processing: true
+      formats: ["PNG", "JPEG", "WebP", "TIFF", "PDF"]
+      ai_models: ["flux_pro", "flux_dev", "stable_diffusion", "dall_e_3"]
+    
+  enterprise:
+    id: "enterprise"
+    name: "Enterprise"
+    price: 199
+    billing_cycle: "monthly"
+    credits:
+      monthly_limit: 10000
+      rollover_enabled: true
+      rollover_limit: 2000
+    features:
+      storage_gb: 500
+      batch_size_limit: 1000
+      priority_processing: true
+      formats: ["PNG", "JPEG", "WebP", "TIFF", "PDF", "SVG", "EPS"]
+      ai_models: ["flux_pro_ultra", "flux_pro", "dall_e_3", "midjourney", "stable_diffusion"]
+      api_access: true
+      custom_workflows: true
+
+credit_costs:
+  image_generation:
+    flux_dev: 1
+    flux_pro: 3
+    flux_pro_ultra: 5
+    stable_diffusion: 1
+    dall_e_3: 4
+  
+  image_processing:
+    resize: 0.1
+    crop: 0.1
+    format_convert: 0.2
+    background_remove: 2
+    enhance: 3
+    batch_operation_multiplier: 0.8
+  
+  storage:
+    per_gb_monthly: 1
+    overage_per_gb: 2
+
+ui_settings:
+  theme: "dark"
+  show_credit_balance: true
+  show_usage_analytics: true
+  billing_history_months: 12
+  payment_methods:
+    - "stripe"
+    - "paypal"

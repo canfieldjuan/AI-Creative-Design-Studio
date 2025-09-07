@@ -1,0 +1,54 @@
+# Dark Mode Configuration
+# Theme system settings for advanced UI features
+
+theme_system:
+  enabled: true
+  default_theme: "light"
+  persistence: "localStorage"
+  auto_detect_system: true
+  
+themes:
+  light:
+    name: "Light Mode"
+    description: "Clean, bright interface"
+    primary_color: "color-primary-500"
+    background: "bg-primary"
+    text: "text-primary"
+    
+  dark:
+    name: "Dark Mode" 
+    description: "Easy on the eyes"
+    primary_color: "color-primary-400"
+    background: "bg-dark-primary"
+    text: "text-dark-primary"
+
+# Animation preferences
+animations:
+  theme_transition_duration: "300ms"
+  reduce_motion_support: true
+  performance_mode: false
+
+# Component overrides
+component_themes:
+  sidebar:
+    light_opacity: 0.95
+    dark_opacity: 0.9
+    blur_amount: "10px"
+    
+  chat_bubbles:
+    user_gradient_light: ["color-primary-500", "color-primary-700"]
+    user_gradient_dark: ["color-primary-400", "color-primary-600"]
+    assistant_bg_light: "bg-primary"
+    assistant_bg_dark: "bg-dark-secondary"
+
+# Accessibility settings
+accessibility:
+  high_contrast_mode: false
+  focus_indicators_enhanced: true
+  color_blind_friendly: true
+  
+# Performance settings
+performance:
+  lazy_load_themes: false
+  cache_theme_assets: true
+  optimize_transitions: true

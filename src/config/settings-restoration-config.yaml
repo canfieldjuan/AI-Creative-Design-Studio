@@ -1,0 +1,45 @@
+# Settings Bar Restoration Configuration
+# Critical: Restore removed settings functionality
+
+restoration:
+  priority: "CRITICAL"
+  component: "sidebar_settings_bar"
+  description: "Restore settings bar functionality removed during updates"
+
+required_components:
+  settings_state:
+    - "showSettings useState"
+    - "credits state management"
+    - "settings handlers"
+  
+  settings_modal:
+    - "SettingsModal component"
+    - "credits display"
+    - "upgrade functionality"
+  
+  sidebar_footer:
+    - "sidebar-footer div"
+    - "settings button"
+    - "footer-inner structure"
+    - "onOpenSettings handler"
+
+exact_restoration_points:
+  app_jsx:
+    line_insertion: "after line 320 (state declarations)"
+    components_needed: ["SettingsModal", "settings handlers"]
+  
+  sidebar_component:
+    line_insertion: "before closing div (end of sidebar)"
+    elements_needed: ["sidebar-footer", "settings-btn"]
+
+validation_requirements:
+  - "Settings button appears at bottom of sidebar"
+  - "Settings modal opens when clicked"
+  - "Credits display works"
+  - "Upgrade functionality preserved"
+  - "No existing functionality broken"
+
+logging:
+  track_restoration: true
+  validate_components: true
+  error_detection: true

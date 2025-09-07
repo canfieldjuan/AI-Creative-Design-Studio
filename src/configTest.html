@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration Test</title>
+</head>
+<body>
+    <h1>Frontend Configuration Test</h1>
+    <div id="results"></div>
+    
+    <script type="module">
+        async function testConfiguration() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<p>Loading configuration...</p>';
+            
+            try {
+                // Import configLoader
+                const { default: configLoader } = await import('./configLoader.js');
+                
+                // Initialize configuration
+                const config = await configLoader.initialize();
+                
+                // Display results
+                resultsDiv.innerHTML = `
+                    <h2>Configuration Loaded Successfully</h2>
+                    <p><strong>API Gateway URL:</strong> ${config.services.api_gateway.base_url}</p>
+                    <p><strong>Orchestration URL:</strong> ${config.services.orchestration_server.base_url}</p>
+                    <p><strong>API Key:</strong> ${config.authentication.default_api_key}</p>
+                    <p><strong>Timeout:</strong> ${config.services.api_gateway.timeout_ms}ms</p>
+                    
+                    <h3>Service Health Check</h3>
+                    <div id="health-check">Testing connectivity...</div>
+                `;
+                
+                // Test connectivity
+                await testConnectivity(config);
+                
+            } catch (error) {
+                resultsDiv.innerHTML = `<p style="color: red;">Configuration failed: ${error.message}</p>`;
+            }
+        }
+        
+        async function testConnectivity(config) {
+            const healthDiv = document.getElementById('health-check');
+            const apiUrl = config.services.api_gateway.base_url + '/health';
+            const orchestrationUrl = config.services.orchestration_server.base_url + '/health';
+            
+            let results = '';
+            
+            try {
+                const apiResponse = await fetch(apiUrl);
+                results += `<p style="color: green;">✓ API Gateway (${apiUrl}): ${apiResponse.status}</p>`;
+            } catch (error) {
+                results += `<p style="color: red;">✗ API Gateway (${apiUrl}): ${error.message}</p>`;
+            }
+            
+            try {
+                const orchResponse = await fetch(orchestrationUrl);
+                results += `<p style="color: green;">✓ Orchestration (${orchestrationUrl}): ${orchResponse.status}</p>`;
+            } catch (error) {
+                results += `<p style="color: red;">✗ Orchestration (${orchestrationUrl}): ${error.message}</p>`;
+            }
+            
+            healthDiv.innerHTML = results;
+        }
+        
+        // Run test
+        testConfiguration();
+    </script>
+</body>
+</html>

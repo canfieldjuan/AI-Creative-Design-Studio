@@ -1,0 +1,122 @@
+# Design System Configuration
+# Chat Portal UI Design System Settings
+
+metadata:
+  name: "Chat Portal Design System"
+  version: "1.0.0"
+  description: "Cohesive design token system for modern UI"
+  last_updated: "2025-09-07"
+
+# Migration settings
+migration:
+  enabled: true
+  validate_tokens: true
+  log_changes: true
+  backup_original: true
+
+# Component migration priority
+components:
+  high_priority:
+    - "App.css"
+    - "sidebar"
+    - "chat-input"
+    - "message-bubbles"
+  
+  medium_priority:
+    - "MediaBilling.css"
+    - "buttons"
+    - "modals"
+  
+  low_priority:
+    - "index.css"
+    - "utilities"
+
+# Design token validation rules
+validation:
+  color_contrast:
+    min_ratio: 4.5
+    check_text: true
+    check_backgrounds: true
+  
+  spacing:
+    use_scale: true
+    allow_custom: false
+    min_touch_target: "44px"
+  
+  typography:
+    enforce_scale: true
+    max_font_sizes: 10
+    line_height_min: 1.2
+
+# Logging configuration
+logging:
+  level: "INFO"
+  log_migrations: true
+  log_validations: true
+  output_file: "design-system.log"
+
+# Environment overrides
+environments:
+  development:
+    debug_mode: true
+    show_token_names: true
+  
+  production:
+    debug_mode: false
+    optimize_css: true
+
+# --- Theme System Configuration (Merged from theme-config.yaml) ---
+
+# Dark Mode Configuration
+# Theme system settings for advanced UI features
+theme_system:
+  enabled: true
+  default_theme: "light"
+  persistence: "localStorage"
+  auto_detect_system: true
+
+themes:
+  light:
+    name: "Light Mode"
+    description: "Clean, bright interface"
+    primary_color: "color-primary-500"
+    background: "bg-primary"
+    text: "text-primary"
+
+  dark:
+    name: "Dark Mode"
+    description: "Easy on the eyes"
+    primary_color: "color-primary-400"
+    background: "bg-dark-primary"
+    text: "text-dark-primary"
+
+# Animation preferences
+animations:
+  theme_transition_duration: "300ms"
+  reduce_motion_support: true
+  performance_mode: false
+
+# Component overrides
+component_themes:
+  sidebar:
+    light_opacity: 0.95
+    dark_opacity: 0.9
+    blur_amount: "10px"
+
+  chat_bubbles:
+    user_gradient_light: ["color-primary-500", "color-primary-700"]
+    user_gradient_dark: ["color-primary-400", "color-primary-600"]
+    assistant_bg_light: "bg-primary"
+    assistant_bg_dark: "bg-dark-secondary"
+
+# Accessibility settings
+accessibility:
+  high_contrast_mode: false
+  focus_indicators_enhanced: true
+  color_blind_friendly: true
+
+# Performance settings
+performance:
+  lazy_load_themes: false
+  cache_theme_assets: true
+  optimize_transitions: true
